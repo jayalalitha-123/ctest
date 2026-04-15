@@ -1,22 +1,17 @@
----
-name: 'C Build and Run'
-'on':
-  push:
-    branches:
-      - 'main'
-  pull_request:
-    branches:
-      - 'main'
+name: Run C Program
+
+on: [push]
+
 jobs:
   build:
-    runs-on: 'ubuntu-latest'
+    runs-on: ubuntu-latest
+
     steps:
-      - name: 'Checkout repository'
-        uses: 'actions/checkout@v4'
-      - name: 'Install GCC'
-        run: 'sudo apt-get update && sudo apt-get install -y gcc'
-      - name: 'Compile C program'
-        run: "gcc main.c -o main\n"
-      - name: 'Run C program'
-        run: "./main"
-        
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Compile
+      run: gcc program.c -o output
+
+    - name: Run
+      run: ./output
